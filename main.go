@@ -93,7 +93,13 @@ func kindToString(kind Kind) string {
 }
 
 func main() {
-	file := "./lib.h"
+	if len(os.Args) < 3 {
+		fmt.Printf("Usage:\n")
+		fmt.Printf("%s <input> <html_output>\n", os.Args[0])
+		os.Exit(1)
+	}
+
+	file := os.Args[1]
 	raw, err := os.ReadFile(file)
 	check(err)
 	rawString := string(raw)
@@ -174,8 +180,9 @@ func main() {
 	err = tmpl.Execute(&outRaw, Docs{docs})
 	check(err)
 
-	err = os.WriteFile("out.html", outRaw.Bytes(), 0755)
+	outFileName := os.Args[2]
+	err = os.WriteFile(outFileName, outRaw.Bytes(), 0755)
 	check(err)
 
-	fmt.Println("generated out.html")
+	fmt.Printf("generated %s\n", outFileName)
 }

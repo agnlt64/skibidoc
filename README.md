@@ -1,5 +1,13 @@
 # autodoc generation tool
 
+generate HTML documentation from comments. language agnostic, but comments must start with `//`.
+
+## usage
+```console
+$ go build .
+$ ./skibidoc lib.h out.html
+```
+
 ## supported directives
 ```
 @doc fn_name
@@ -7,5 +15,4 @@
 @desc function description
 @param type name param description
 ```
-
-generates an HTML file with all of the documentation. language agnostic, but comments must start with `//`.
+only functions are supported at the moment.
