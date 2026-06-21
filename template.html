@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Auto generated documentation</title>
+</head>
+<body>
+    <h1 class="main-title">Auto generated documentation</h1>
+
+    <section class="fns-container">
+        <h2>Functions</h2>
+        {{ range .Doc }}
+        <div class="fns">
+            <div class="fn">
+                <div class="fn-header">
+                    <span class="section-title">Infos</span>
+                    <div class="fn-name">Name:<pre>{{ .Name }}</pre></div>
+                    <div>Defined in:<span class="mono">{{ .File }}:{{ .Line }}</span></div>
+                </div>
+                <div class="fn-desc">
+                    <span class="section-title">Description</span>
+                    <p>{{ .Desc }}</p>
+                </div>
+                <div class="fn-signature">
+                    <span class="section-title">Signature</span>
+                    <pre>{{ .Name }}({{ .ParamsString }})</pre>
+                </div>
+                <div class="fn-params">
+                    <span class="section-title">Parameters</span>
+                    {{ range .Params }}
+                    <div class="param">
+                        <pre>{{ .Type }} {{ .Name }}</pre>
+                        <p>{{ .Desc }}</p>
+                    </div>
+                    {{ end }}
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </section>
+</body>
+</html>
